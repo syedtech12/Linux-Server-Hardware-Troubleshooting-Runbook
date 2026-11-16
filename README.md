@@ -5,6 +5,19 @@
 
 This portfolio documents diagnostic reasoning, example commands, and maintenance planning. Examples are educational; the incident record is fictional. Hardware-specific procedures and local policy govern actual maintenance.
 
+## Start with your symptom
+
+| What you observe | Where to start |
+| --- | --- |
+| No POST, boot-loader error, kernel panic, initramfs, or emergency mode | [Boot-stage and filesystem assessment](#boot-stage-and-filesystem-assessment) |
+| OS is unreachable and you need a console or event logs | [Out-of-band management](#out-of-band-management) |
+| ECC alert, unexpected restart, or missing RAM | [Memory and ECC](#memory-and-ecc) |
+| Degraded RAID, drive alert, or storage I/O errors | [Storage and RAID](#storage-and-raid) |
+| Fan or thermal alert, lost power redundancy, or missing PCIe device | [CPU, PCIe/NIC, thermal, and PSU](#cpu-pcienic-thermal-and-psu) |
+| Link down, flapping, or increasing interface errors | [Host-to-leaf diagnosis](#host-to-leaf-diagnosis) |
+| Intermittent slowness, high load, or resource pressure | [Performance triage](#performance-triage-with-the-use-method) |
+| A removed drive needs controlled handling | [Media sanitization and custody](#media-sanitization-and-custody) |
+
 ## Navigation
 
 - [Prerequisites and command boundaries](#prerequisites-and-command-boundaries)
@@ -15,6 +28,7 @@ This portfolio documents diagnostic reasoning, example commands, and maintenance
 - [Linux boot and performance](#linux-boot-and-performance)
 - [Media sanitization and custody](#media-sanitization-and-custody)
 - [Fictional incident record](#fictional-incident-record)
+- [Copyable maintenance and media records](docs/maintenance-records.md)
 - [Sources](docs/sources.md) and [corrections and validation](docs/validation.md)
 
 ## Prerequisites and command boundaries
@@ -23,7 +37,7 @@ Use an authorized Linux host or disposable lab, Bash, an approved maintenance pr
 
 | Tools | Dependency or limitation |
 | --- | --- |
-| `ip`, `ss`, `lsblk`, `findmnt`, `journalctl` | Usually supplied by iproute2, util-linux, and systemd; availability and output vary by distribution. |
+| `ip`, `ss`, `lsblk`, `findmnt`, `lsns`, `journalctl` | Usually supplied by iproute2, util-linux, and systemd; availability and output vary by distribution. |
 | `ipmitool`, `curl`, `jq` | Require a reachable management network, authorized account, and supported BMC interfaces. |
 | `dmidecode`, `edac-util`, `lspci` | Firmware tables, kernel EDAC support, and hardware visibility vary. |
 | `smartctl`, `nvme`, `mdadm` | Supplied by smartmontools, nvme-cli, and mdadm; controllers may hide drives or require documented pass-through options. |
@@ -37,7 +51,7 @@ Install missing tools through the distribution's approved process. Commands mark
 
 ## Six-step method of procedure
 
-A method of procedure (MOP) describes the scope, dependencies, approvals, exact asset, maintenance window, expected impact, stop conditions, rollback or escalation path, and closure criteria.
+A method of procedure (MOP) describes the scope, dependencies, approvals, exact asset, maintenance window, expected impact, stop conditions, rollback or escalation path, and closure criteria. Use the [copyable MOP checklist](docs/maintenance-records.md#maintenance-checklist) to assign owners and record the decision at each step.
 
 | Step | Work and decision gate |
 | --- | --- |
@@ -50,18 +64,38 @@ A method of procedure (MOP) describes the scope, dependencies, approvals, exact 
 
 Rollback must describe a feasible recovery action and its owner. If a swap or sanitization cannot be reversed, define the recovery or escalation path before starting.
 
-Example evidence capture on a systemd host. First choose an existing, protected persistent directory with enough free space. Run each line separately and stop on failure. Ensure the evidence is retained in the approved store before reboot or other intervention:
+For evidence capture, choose an existing, access-controlled persistent directory with adequate free space. For a suspected storage fault, use a destination outside the affected storage. Run the setup in Bash and confirm `mktemp` succeeds before collecting anything. The helper writes separate output, error, and exit-status files and returns the command's status. Use a new label when retrying a query so earlier evidence is preserved.
 
 ```bash
 umask 077
 EVIDENCE_BASE=/path/to/approved/persistent-evidence
-EVIDENCE_DIR=$(mktemp -d "$EVIDENCE_BASE/runbook-evidence.XXXXXX")
-date -u +'%Y-%m-%dT%H:%M:%SZ' > "$EVIDENCE_DIR/captured-at.txt"
-sudo journalctl -k -b --utc --no-pager > "$EVIDENCE_DIR/kernel-current-boot.log"
-sudo journalctl -b -1 --utc --no-pager > "$EVIDENCE_DIR/previous-boot.log"
+EVIDENCE_DIR=$(mktemp -d -- "$EVIDENCE_BASE/runbook-evidence.XXXXXX")
+
+capture_evidence() {
+    local label=$1 status
+    shift
+    if [[ -z ${EVIDENCE_DIR:-} || ! -d $EVIDENCE_DIR || ! -w $EVIDENCE_DIR ]]; then
+        printf '%s\n' 'Evidence directory is unavailable.' >&2
+        return 1
+    fi
+    if "$@" 2> "$EVIDENCE_DIR/$label.stderr" > "$EVIDENCE_DIR/$label.stdout"; then
+        status=0
+    else
+        status=$?
+    fi
+    printf '%s\n' "$status" > "$EVIDENCE_DIR/$label.status" || return 1
+    return "$status"
+}
+
+# Run each query separately and review its result before continuing.
+capture_evidence captured-at date -u +'%Y-%m-%dT%H:%M:%SZ'
+capture_evidence kernel-current-boot sudo journalctl -k -b --utc --no-pager
+capture_evidence journal-boots sudo journalctl --list-boots --utc --no-pager
+# Run only if the boot list shows a retained previous boot.
+capture_evidence previous-boot sudo journalctl -b -1 --utc --no-pager
 ```
 
-Check each command's exit status and output. A missing previous boot can mean persistent journal storage is unavailable. Preserve stderr and note inaccessible evidence rather than treating an empty file as a clean bill of health. Logs and inventory can contain sensitive details; redact copies before publication.
+Open the `.status`, `.stderr`, and `.stdout` files for each query. If the boot list succeeds and contains no previous boot, record that prior-boot evidence is unavailable. If a query fails, use its stderr and exit status to investigate access, collection, or write errors. Compare the output with what you expected to collect. Before rebooting or swapping hardware, open the expected files from the approved evidence store and confirm they are readable and usable from the recovery location. Record missing evidence and the decision to proceed or escalate in the ticket. Redact details such as addresses, serials, and sensitive log contents from copies intended for publication.
 
 ## Out-of-band management
 
@@ -69,19 +103,18 @@ A baseboard management controller (BMC) can provide out-of-band (OOB) access whe
 
 ### IPMI evidence and console access
 
-Set these non-secret values to the verified asset. Each remote command prompts for a password because no password option is supplied:
+Set these non-secret values to the verified asset. Use an interactive terminal for the password prompts. Run `capture_evidence` from the Bash session set up above and inspect its output and status files before any intervention.
 
 ```bash
 BMC_HOST=bmc.example.invalid
 BMC_USER=operator
 
 ipmitool -I lanplus -H "$BMC_HOST" -U "$BMC_USER" chassis power status
-ipmitool -I lanplus -H "$BMC_HOST" -U "$BMC_USER" sel elist
 ipmitool -I lanplus -H "$BMC_HOST" -U "$BMC_USER" sdr elist
 ipmitool -I lanplus -H "$BMC_HOST" -U "$BMC_USER" fru print
 
-# Use the evidence directory created above; preserve the complete SEL.
-ipmitool -I lanplus -H "$BMC_HOST" -U "$BMC_USER" sel elist > "$EVIDENCE_DIR/bmc-sel.txt"
+# Preserve the complete SEL, errors, and exit status under the evidence directory.
+capture_evidence bmc-sel ipmitool -I lanplus -H "$BMC_HOST" -U "$BMC_USER" sel elist
 
 # Authorized interactive console session; do not send input blindly.
 ipmitool -I lanplus -H "$BMC_HOST" -U "$BMC_USER" sol activate
@@ -106,33 +139,64 @@ References: [upstream ipmitool manual](https://github.com/ipmitool/ipmitool/blob
 
 Use a BMC hostname that matches its certificate and a CA certificate obtained through a trusted channel. The example uses `curl --user "$BMC_USER"` to prompt for a password. Resolve certificate failures through the approved trust process.
 
-Run each step separately and stop if it fails. This Bash helper deliberately accepts only service-relative Redfish paths on the configured BMC:
+Run each step separately and stop if it fails. Use the exact HTTPS origin for the verified BMC, without a trailing slash. The helper accepts `/redfish/v1/` paths and absolute links on that exact origin. Use an approved client with equivalent origin and TLS checks if your BMC returns other URI forms.
 
 ```bash
-set -o pipefail
 BMC_ORIGIN=https://bmc.example.invalid
 BMC_USER=operator
 BMC_CA=/path/to/approved-management-ca.pem
 
 rfget() {
-    case "$1" in
-        /redfish/v1/*) ;;
-        *) printf '%s\n' 'Expected a verified /redfish/v1/ path.' >&2; return 2 ;;
+    local uri=$1 path
+    case "$uri" in
+        /redfish/v1/*) path=$uri ;;
+        "$BMC_ORIGIN"/redfish/v1/*) path=${uri#"$BMC_ORIGIN"} ;;
+        *) printf '%s\n' 'Expected a Redfish path on the configured BMC.' >&2; return 2 ;;
     esac
-    curl --fail --silent --show-error --proto '=https' \
+    curl --disable --fail --silent --show-error --globoff --proto '=https' \
         --connect-timeout 10 --max-time 30 \
-        --cacert "$BMC_CA" --user "$BMC_USER" "$BMC_ORIGIN$1"
+        --cacert "$BMC_CA" --user "$BMC_USER" --url "$BMC_ORIGIN$path"
 }
 
-SYSTEMS_URI=$(rfget /redfish/v1/ | jq -er '.Systems["@odata.id"]')
-rfget "$SYSTEMS_URI" | jq '{members: [.Members[]?["@odata.id"]], next: .["Members@odata.nextLink"]}'
+rf_system_members() {
+    local page_uri=$1 page members page_number
+    for ((page_number = 1; page_number <= 100; page_number++)); do
+        page=$(rfget "$page_uri") || return
+        members=$(jq -ce '
+            .Members |
+            if type != "array" then error("Expected a Members array")
+            else map(."@odata.id" |
+                if type == "string" and length > 0 then .
+                else error("Invalid Redfish member URI") end)
+            end' <<< "$page") || return
+        jq -r '.[]' <<< "$members" || return
+        page_uri=$(jq -er '
+            .["Members@odata.nextLink"] |
+            if . == null then ""
+            elif type == "string" and length > 0 then .
+            else error("Invalid Redfish next page URI") end' <<< "$page") || return
+        [[ -n $page_uri ]] || return 0
+    done
+    printf '%s\n' 'Redfish page limit reached. Review the collection.' >&2
+    return 1
+}
 
-# Choose a member from the returned collection; do not assume /Systems/1.
-read -r -p 'Verified system member path: ' SYSTEM_URI
-rfget "$SYSTEM_URI" | jq '{Id, SerialNumber, Status, PowerState}'
+ROOT=$(rfget /redfish/v1/)
+SYSTEMS_URI=$(jq -er '.Systems["@odata.id"] | select(type == "string" and length > 0)' <<< "$ROOT")
+SYSTEM_MEMBERS=$(rf_system_members "$SYSTEMS_URI")
+printf '%s\n' "$SYSTEM_MEMBERS"
+
+# Continue only after a successful discovery with at least one member.
+read -r -p 'System member URI from the list: ' SYSTEM_URI
+grep -Fxq -- "$SYSTEM_URI" <<< "$SYSTEM_MEMBERS"
+SYSTEM=$(rfget "$SYSTEM_URI")
+jq -e '
+    if (.SerialNumber | if type == "string" then test("\\S") else false end) then
+        {Id, SerialNumber, Status, PowerState}
+    else error("System serial unavailable. Verify asset identity separately.") end' <<< "$SYSTEM"
 ```
 
-If the collection returns `Members@odata.nextLink`, inspect the remaining pages before choosing the asset. Confirm the selected member's serial against the ticket. Absolute links or other URI forms need a client that validates the same origin before sending credentials; do not blindly concatenate them. Some implementations omit properties or require different account privileges.
+The example follows the returned next links as provided, up to 100 pages, and fails if a page lacks the expected member list or the next URI is outside the configured BMC. Compare the selected member's serial with the ticket. If the serial is missing or differs, stop and verify the asset using approved inventory or physical records before proceeding.
 
 References: [DMTF Redfish specification](https://www.dmtf.org/sites/default/files/standards/documents/DSP0266_1.25.0.pdf), [resource and schema guide](https://www.dmtf.org/sites/default/files/standards/documents/DSP2046_2026.2.pdf), and [curl manual](https://curl.se/docs/manpage.html).
 
@@ -161,6 +225,8 @@ lsmem
 
 **Symptoms:** I/O errors, a degraded array, read-only filesystem, latency, or a drive alert.
 
+`smartctl -x` can spin up a sleeping disk. If the disk must remain in standby, check whether the installed tool and controller support `-n standby` and whether they require an explicit `-d` device type to avoid probing. Defer the query if you cannot verify those conditions. On suspected failing media, use the preservation and escalation decision below before intensive reads or self-tests.
+
 ```bash
 lsblk -o NAME,PATH,MODEL,SERIAL,SIZE,TYPE,FSTYPE,MOUNTPOINTS
 sudo smartctl -x /dev/sdX
@@ -173,6 +239,8 @@ sudo mdadm --detail /dev/mdX
 Replace `/dev/sdX`, `/dev/nvme0`, and `/dev/mdX` only after mapping the intended drive, controller, or array. The paths are examples, not a matching set. Use the appropriate query for the actual hardware. Remove unsupported optional `lsblk` columns if the installed version lacks them. The upstream nvme-cli 3.x documentation prefers `nvme log smart`; `nvme smart-log` is the older compatibility spelling shown here. Check the installed version's help.
 
 **Interpretation and action:** Correlate health logs, error history, controller/array membership, serial, and bay. A SMART overall-health pass does not exclude a fault. Hardware RAID may need the controller's supported diagnostic tool; a Linux device name need not identify an individual physical drive. Confirm backup/recovery status, remaining members, replacement compatibility, and documented hot-swap support before removal. A locator is a state-changing identification aid, not sufficient proof of identity.
+
+Preserve the report and exit status together. `smartctl` uses a bitmask. On ATA drives, set bits can indicate a command, device-open, or query failure, an active drive health fault, or historical error and self-test records. Decode the status with the installed tool's manual for the device type and read it alongside the actual output.
 
 **Recovery and escalation:** Follow the array-specific replacement procedure; rebuilding can be automatic or require an explicit approved action. Verify membership, rebuild completion, application I/O, and error trends. Stop if multiple members are suspect, mapping is uncertain, or recovery reads fail. A failing device may need preservation or imaging by a recovery specialist before further scans. Keep removed media under the [custody process](#media-sanitization-and-custody).
 
@@ -219,7 +287,7 @@ DOM values and per-lane alarms depend on the module, driver, and interface. Comp
 
 ### Inspect, clean if needed, re-inspect, connect
 
-1. **Make the link safe.** Coordinate the outage and disable optical sources according to the equipment procedure. Verify the path is not live before inspection. Never look into a connector or use a direct-view microscope on a potentially live fiber; use a suitable video inspection probe and the required laser controls.
+1. **Make the link safe.** Coordinate the outage and assign an owner to disable each optical source, including the far end, under the equipment procedure. Record the isolation and keep sources disabled until inspection and reconnection are complete. Use the approved test setup, such as a meter suited to the actual wavelength and path, to verify each fiber to be inspected is dark. Stop if any source or fiber cannot be verified. Never look into a connector or use a direct-view microscope on a potentially live fiber; use a suitable video inspection probe and the required laser controls.
 2. **Inspect both mating end faces.** Use the correct adapter and inspection criteria for the actual connector, polish, and lane arrangement. A form factor alone does not establish LC/MPO connector type, fiber count, or lane mapping.
 3. **Clean only when needed.** Use the connector manufacturer's approved tools and technique. Avoid touching ferrules. Cleaning a clean end face can introduce contamination.
 4. **Re-inspect.** Connect only after both mating surfaces meet the applicable criteria. Stop for damage or persistent contamination; follow the approved replacement/escalation path.
@@ -239,16 +307,23 @@ References: [ethtool manual](https://man7.org/linux/man-pages/man8/ethtool.8.htm
 
 1. Observe the console and identify the failing stage. A POST failure is not yet a Linux filesystem diagnosis.
 2. Preserve the error, BMC events, and accessible journal. Check boot device visibility, firmware boot mode/order, storage health, and recent changes.
-3. For an emergency shell, distinguish a missing device, an incorrect mount configuration, an unavailable encrypted/LVM/RAID layer, and actual filesystem damage.
-4. Before offline scans, confirm the exact filesystem-bearing device, filesystem type, mount state in all relevant namespaces, backup/recovery plan, and stable storage. Use rescue media for a root filesystem that cannot be unmounted. Stop and escalate failing hardware before intensive scanning.
+3. For an emergency shell, compare the failing mount with the installed system's boot or mount configuration. Trace the storage tree from the disk or array through any encryption and LVM layers. Identify the node with the expected filesystem UUID and type. If a required layer is missing or its identity is unclear, investigate that layer before treating the symptom as filesystem damage.
+4. Confirm the backup or recovery plan and stable storage before scanning. Stop and escalate failing hardware before intensive reads. Record the filesystem-bearing node's `MAJ:MIN` value and compare it with the kernel mount list, including relevant mount namespaces. For a mounted root filesystem or unverified mount state, use an approved rescue environment and recheck the target there, including any mounts the rescue environment activated.
 
-**Offline, non-modifying assessment examples:** use only after those prerequisites pass; replace the synthetic path and run only the command matching the detected filesystem.
+These inventory checks help trace the stack and identify mounts, including mounts recorded under a different device name. Use the last query for each relevant alternate namespace, substituting its representative PID from `lsns`.
+
+```bash
+lsblk -p -o NAME,TYPE,FSTYPE,UUID,MAJ:MIN,MOUNTPOINTS
+findmnt --kernel --list --output MAJ:MIN,SOURCE,TARGET
+sudo lsns --type mnt --output NS,PID,COMMAND
+read -r -p 'Representative PID of the alternate mount namespace: ' NS_PID
+sudo findmnt --kernel --task "$NS_PID" --list --output MAJ:MIN,SOURCE,TARGET
+```
+
+**Offline, non-modifying assessment examples.** Proceed only when the exact target is verified and unmounted in all relevant namespaces, storage is stable, and the recovery plan is in place. Replace the synthetic path and run only the command matching the detected filesystem.
 
 ```bash
 FS_DEVICE=/dev/mapper/example-root
-lsblk -f
-findmnt --source "$FS_DEVICE"
-
 # ext2/ext3/ext4 only; force a scan and decline modifications.
 sudo e2fsck -f -n "$FS_DEVICE"
 
@@ -256,11 +331,11 @@ sudo e2fsck -f -n "$FS_DEVICE"
 sudo xfs_repair -n "$FS_DEVICE"
 ```
 
-A `findmnt` miss alone is insufficient: trace aliases and stacked storage, and confirm no active mounts elsewhere. Even a non-modifying scan reads the device and can stress failing media. Its result is not a complete recovery guarantee. An unreplayed journal or XFS dirty log can limit assessment; escalate for a planned recovery decision. Mounting for journal replay can write metadata.
+Even a non-modifying scan reads the device and can stress failing media. If it reports an unreplayed journal or a dirty XFS log, preserve the output and escalate for a planned recovery decision before mounting or repairing the filesystem. Mounting for journal replay can write metadata.
 
 Actual repair is a separate intervention after evidence and backups are protected. Do not automatically approve all repairs or zero an XFS log as a routine fix; log zeroing can lose data. After approved recovery, verify mounts, boot, application data, and new storage/kernel errors.
 
-References: [e2fsck manual](https://man7.org/linux/man-pages/man8/e2fsck.8.html) and [xfs_repair manual](https://man7.org/linux/man-pages/man8/xfs_repair.8.html).
+References: [findmnt manual](https://man7.org/linux/man-pages/man8/findmnt.8.html), [lsns manual](https://man7.org/linux/man-pages/man8/lsns.8.html), [e2fsck manual](https://man7.org/linux/man-pages/man8/e2fsck.8.html), and [xfs_repair manual](https://man7.org/linux/man-pages/man8/xfs_repair.8.html).
 
 ### Performance triage with the USE method
 
@@ -304,16 +379,17 @@ Flash overwrite can miss prior data in remapped or overprovisioned cells. Crypto
 ### Controlled workflow
 
 1. **Identify and retain custody.** Record the media serial, source asset, condition, classification, approved disposition, and authorization. Protect evidence/retention obligations before any erase. Log every handoff with UTC time, custodian, secure location/container, and receiving acknowledgment.
-2. **Apply the approved technique.** Match it to the exact device and required method. This runbook supplies no blanket erase command.
-3. **Verify the outcome.** Inspect completion/status records, errors, anomalies, media condition, and technique-specific evidence. A successful exit status alone is insufficient; destructive techniques require appropriate inspection of the outcome.
-4. **Validate acceptance.** An authorized reviewer evaluates the verification evidence and remaining confidentiality risk against policy. Release only after acceptance; document rejection and the next action.
-5. **Record disposition.** Retain identity, method/technique, tool/version, execution evidence, verification, validation decision, responsible people, timestamps, custody, and final reuse/transfer/destruction records.
+2. **Recheck identity and scope immediately before execution.** Match the physical media label and the tool- or controller-reported serial to the ticket. Record the exact target and the scope of the approved technique, such as a namespace or the entire drive. Confirm preservation holds are resolved and applicable backups and recovery obligations are satisfied. Stop and retain custody if identity, scope, or authorization is uncertain. For an inoperable device approved for physical destruction, reconcile its physical identifiers with the custody record at handoff and use the approved destruction procedure.
+3. **Apply the approved technique.** Follow the device-specific procedure selected for the required method and recorded scope.
+4. **Verify the outcome.** Inspect completion/status records, errors, anomalies, media condition, and technique-specific evidence. A successful exit status alone is insufficient; destructive techniques require appropriate inspection of the outcome.
+5. **Validate acceptance.** An authorized reviewer evaluates the verification evidence and remaining confidentiality risk against policy. Release the media for the approved disposition only after acceptance. Document rejection and the next action, and keep unsanitized media in controlled custody through any approved transfer for treatment.
+6. **Record disposition.** Complete a [per-device sanitization and disposition record](docs/maintenance-records.md#sanitization-and-disposition-record) linking the evidence, decision, custody log, and final destination.
 
 On failure or an inoperable drive, maintain controlled custody and escalate for an effective alternative, potentially destruction. Off-site handling can be permitted through an approved provider and custody controls; on-site destruction is not a universal rule. There is no universal 2 mm particle-size requirement in this runbook. Follow the applicable media-specific standard and approved acceptance criteria. A destruction certificate supports the record but does not replace assurance.
 
 ## Fictional incident record
 
-**Training example only.** The identities, times, capacity, and observations below are invented to demonstrate documentation; they are not evidence of completed work.
+**Training example only.** The asset, times, and results below are fictional. Use the [maintenance checklist](docs/maintenance-records.md#maintenance-checklist) to record observed results in an actual lab or approved maintenance window.
 
 ```text
 Asset: lab-host-01.example.invalid
@@ -321,26 +397,25 @@ Ticket: TRAINING-001
 Symptom: Reported uncorrectable memory event and restart.
 Scope: One verified host; approved memory diagnosis and maintenance.
 
-Evidence:
-- Record UTC capture times, SEL and kernel-log references.
-- Correlate reported location with the platform's physical slot map.
-- Record detected capacity and baseline counters; note visibility limits.
+Baseline (14:08 UTC):
+- Inventory expects 256 GiB. The host detects 224 GiB after the restart.
+- SEL and kernel logs correlate an uncorrectable event at 14:03 UTC.
+- The event's slot label matches the platform map. Evidence was saved to the training ticket.
 
 Approved action:
-- Drain workload; confirm recovery access and compatible spare.
-- Shut down and follow the hardware service procedure.
-- Record fictional old/new FRU identifiers: DEMO-OLD / DEMO-NEW.
+- Technician verifies the host is drained, recovery console works, and spare is compatible.
+- Technician shuts down the host and replaces the DIMM under the service procedure.
+- Old/new FRU identifiers: DEMO-OLD / DEMO-NEW.
 
 Recovery criteria:
-- POST and expected memory inventory pass.
-- Application checks pass.
-- Compare new hardware errors over the agreed observation window.
-- If criteria fail, keep the ticket open and escalate.
+- POST completes, the host detects 256 GiB, and the application health check passes.
+- No new ECC or machine-check events in the 30-minute observation window.
+- If any check fails, keep the host drained and hand off to the hardware lead.
 
-Closure:
-- Record actual results and observation duration when used in a lab.
-- Update inventory and follow media/custody policy as applicable.
-- Link evidence and obtain the required closure acceptance.
+Fictional result (14:30–15:00 UTC):
+- POST passed, 256 GiB detected, application health check passed, no new events recorded.
+- Hardware lead accepted recovery for this window. Technician updated the FRU inventory
+  and recorded the removed part's destination in the training ticket.
 ```
 
 See [sources and access limits](docs/sources.md) and [corrections and validation](docs/validation.md) for the review record.
