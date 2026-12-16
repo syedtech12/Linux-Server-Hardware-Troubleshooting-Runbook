@@ -1,5 +1,36 @@
 # Corrections and validation
 
+[Runbook](../README.md) · [Source notes](sources.md) · [RAID training case](raid-recovery.md)
+
+## December 15, 2026 revision
+
+The six guides combine the original project material with the later [single-page revision](https://github.com/syedtech12/Linux-Server-Hardware-Troubleshooting-Runbook/blob/57314441bfa46a5dd1b1b830dab5226f58c8db29/README.md). The symptom index now links directly to each relevant procedure. The examples and templates use fictional or blank records.
+
+### What changed and why
+
+| Reader's decision | Change |
+| --- | --- |
+| Can I close this ticket if the file opens? | The [RAID walkthrough](raid-recovery.md) separates availability from recovery and gives the next shift a specific check. |
+| How can I preserve the first test? | The [evidence helper](01-mop.md#evidence-capture-example) rejects a reused label and records output, errors and status separately. |
+| How do I identify the right server? | The [Redfish example](02-oob-management.md#redfish-discovery-with-validated-tls) stops on a failed lookup, an unexpected origin or a selection outside the returned list. The operator still checks the serial against the ticket. |
+| What do I check before touching storage? | The [filesystem guide](04-linux-boot-performance.md#filesystem-assessment) includes mount namespaces. The [media record](../templates/media-record.md) separates verification from the release decision. |
+
+### Checks for this revision
+
+| Check | Result |
+| --- | --- |
+| Markdown and local navigation | Parsed 17 Markdown files. All 117 relative links, heading references and image paths resolved. The 34 tables had consistent column counts. |
+| Figures | Inspected local renders of the four SVGs and the cover illustration. Verified a title and description in each SVG. |
+| Command syntax | All 14 Bash blocks passed `bash -n`. This tests parsing only. |
+| Evidence capture | In a temporary directory, a successful query and a simulated failure produced the expected output and status. A reused label, invalid label and missing directory were rejected. |
+| Controller discovery | A local stand-in for curl supplied two pages of fictional JSON. The example followed relative and same-origin next links. It rejected a missing member list, an unexpected origin, an unlisted selection and a blank serial. |
+
+### Limits of the checks
+
+These checks cover document structure and selected software behavior. The RAID case uses simulated readings. There was no live controller session, hardware swap, array recovery, filesystem repair, fiber inspection or media sanitization in this revision. The linked external sources were reviewed selectively. The history below describes earlier versions.
+
+---
+
 ## November 5, 2026 correction
 
 ### Scope

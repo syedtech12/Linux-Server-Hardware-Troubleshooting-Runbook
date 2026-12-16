@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1450" viewBox="0 0 1200 1450" role="img" aria-labelledby="title desc">
+<title id="title">How to evaluate media sanitization</title><desc id="desc">Identify media and custody, select an authorized method and technology-specific technique, then perform it. Verify completion and validate adequacy before release. Failures stay in controlled custody for an approved retry or stronger method.</desc>
+<defs>
+<marker id="teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#52dfcc"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#ffcf7b"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#8fb8ff"/></marker>
+<marker id="muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#b9c9dd"/></marker>
+</defs>
+<rect width="1200" height="1450" rx="24" fill="#0b1220"/>
+<rect x="44" y="44" width="6" height="72" rx="3" fill="#52dfcc"/>
+<text x="70" y="68" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="34" font-weight="700" text-anchor="start">How to evaluate media sanitization</text>
+<text x="70" y="106" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start">The method must fit the media, confidentiality, intended disposition, and policy.</text>
+<rect x="70" y="160" width="650" height="100" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="70" y="175" width="5" height="70" rx="2" fill="#52dfcc"/>
+<text x="395.0" y="194" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Identify media and maintain custody</text>
+<text x="395.0" y="225" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Identity, data scope, holds, disposition</text>
+<path d="M 395 260 L 395 310" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="70" y="310" width="650" height="130" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="70" y="325" width="5" height="100" rx="2" fill="#52dfcc"/>
+<text x="395.0" y="344" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Select authorized method and technique</text>
+<text x="395.0" y="375" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Exact device, firmware and capability</text>
+<text x="395.0" y="404" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Policy, confidentiality, reuse and destination</text>
+<path d="M 395 440 L 395 480 L 230 480 L 230 520" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M 395 480 L 600 480 L 600 520" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M 600 480 L 970 480 L 970 520" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="80" y="520" width="300" height="100" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="80" y="535" width="5" height="70" rx="2" fill="#52dfcc"/>
+<text x="230.0" y="554" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Clear</text>
+<text x="230.0" y="585" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Ordinary interface</text>
+<rect x="450" y="520" width="300" height="100" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="450" y="535" width="5" height="70" rx="2" fill="#52dfcc"/>
+<text x="600.0" y="554" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Purge</text>
+<text x="600.0" y="585" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Lab recovery infeasible</text>
+<rect x="820" y="520" width="300" height="100" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="820" y="535" width="5" height="70" rx="2" fill="#ffcf7b"/>
+<text x="970.0" y="554" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Destroy</text>
+<text x="970.0" y="585" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Media unusable</text>
+<path d="M 230 620 L 230 675 L 395 675" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 600 620 L 600 675 L 395 675" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 970 620 L 970 675 L 600 675" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 395 675 L 395 730" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="70" y="730" width="650" height="100" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="70" y="745" width="5" height="70" rx="2" fill="#52dfcc"/>
+<text x="395.0" y="764" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Perform the approved operation</text>
+<text x="395.0" y="795" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Trained operator; capture actual evidence</text>
+<path d="M 395 830 L 395 895" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M 395 895 L 675 960 L 395 1025 L 115 960 Z" fill="#152338" stroke="#ffcf7b" stroke-width="2"/>
+<text x="395" y="958" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">Verification passes?</text>
+<text x="395" y="987" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Outcome, errors, health, scope</text>
+<path d="M 395 1025 L 395 1125" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="435" y="1078" fill="#52dfcc" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Yes</text>
+<path d="M 395 1125 L 675 1190 L 395 1255 L 115 1190 Z" fill="#152338" stroke="#ffcf7b" stroke-width="2"/>
+<text x="395" y="1188" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">Validation accepts?</text>
+<text x="395" y="1217" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Adequacy and risk decision</text>
+<path d="M 395 1255 L 395 1320" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="435" y="1290" fill="#52dfcc" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Yes</text>
+<rect x="70" y="1320" width="650" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="70" y="1335" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="395.0" y="1354" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Record disposition and close</text>
+<text x="395.0" y="1385" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Reconcile media, evidence and acceptance</text>
+<rect x="840" y="990" width="290" height="210" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="840" y="1005" width="5" height="180" rx="2" fill="#ffcf7b"/>
+<text x="985.0" y="1024" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Hold in custody</text>
+<text x="985.0" y="1055" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">No release on failure</text>
+<text x="985.0" y="1084" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Review and authorize</text>
+<text x="985.0" y="1113" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">retry or stronger method</text>
+<text x="985.0" y="1142" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Document the decision</text>
+<path d="M 675 960 L 775 960 L 775 1095 L 840 1095" fill="none" stroke="#ffcf7b" stroke-width="3" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="723" y="940" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">No</text>
+<path d="M 675 1190 L 775 1190 L 775 1095" fill="none" stroke="#ffcf7b" stroke-width="3" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="723" y="1170" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">No</text>
+<path d="M 1130 1095 L 1160 1095 L 1160 375 L 720 375" fill="none" stroke="#8fb8ff" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="960" y="350" fill="#8fb8ff" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Re-authorize and reselect</text>
+<text x="840" y="1300" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start">Verify the result before</text>
+<text x="840" y="1330" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="700" text-anchor="start">approving release.</text>
+<text x="840" y="1385" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="start">Not a compliance certificate.</text>
+</svg>

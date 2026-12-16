@@ -1,10 +1,12 @@
 # Maintenance and media records
 
+[Home](../README.md) · [Detailed maintenance plan](../templates/mop.md) · [Detailed media record](../templates/media-record.md)
+
 Copy the relevant blank record into the approved ticket or evidence system. Store completed records with the incident evidence. Use UTC for handoffs and observations.
 
 ## Maintenance checklist
 
-Use with the [six-step method of procedure](../README.md#six-step-method-of-procedure).
+Use with the [six-step method of procedure](01-mop.md#the-six-steps).
 
 ```markdown
 # Method of procedure
@@ -38,7 +40,7 @@ Use with the [six-step method of procedure](../README.md#six-step-method-of-proc
 
 ## Sanitization and disposition record
 
-Use one record per device with the [controlled workflow](../README.md#controlled-workflow). The fields are adapted from [NIST SP 800-88 Rev. 2, Section 4.6 and Appendix C](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf).
+Use one record per device with the [controlled workflow](06-media-sanitization.md#decision-workflow). The fields are adapted from [NIST SP 800-88 Rev. 2, Section 4.6 and Appendix C](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf).
 
 ```markdown
 # Device sanitization and disposition

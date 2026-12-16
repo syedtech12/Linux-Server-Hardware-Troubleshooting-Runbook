@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1170" viewBox="0 0 1200 1170" role="img" aria-labelledby="title desc">
+<title id="title">Inspect both fiber ends before connecting</title><desc id="desc">Safely isolate optical emission and inspect both mating end faces using an appropriate video probe. Clean contamination only, then re-inspect. Connect only passing end faces. Hold damage or persistent failures for escalation.</desc>
+<defs>
+<marker id="teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#52dfcc"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#ffcf7b"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#8fb8ff"/></marker>
+<marker id="muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#b9c9dd"/></marker>
+</defs>
+<rect width="1200" height="1170" rx="24" fill="#0b1220"/>
+<rect x="44" y="44" width="6" height="72" rx="3" fill="#52dfcc"/>
+<text x="70" y="68" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="34" font-weight="700" text-anchor="start">Inspect both fiber ends before connecting</text>
+<text x="70" y="106" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start">Inspect both mating end-faces. Use the correct tools and laser-safe procedure.</text>
+<rect x="240" y="150" width="720" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="240" y="165" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="600.0" y="184" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Safe isolation and access</text>
+<text x="600.0" y="215" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Sources disabled, fiber verified dark, approved video probe</text>
+<path d="M 600 240 L 600 290" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<rect x="340" y="290" width="520" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="340" y="305" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="600.0" y="324" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Inspect both end-faces</text>
+<text x="600.0" y="355" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Correct adapters and inspection criteria</text>
+<path d="M 600 380 L 600 435" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M 600 435 L 830 500 L 600 565 L 370 500 Z" fill="#152338" stroke="#ffcf7b" stroke-width="2"/>
+<text x="600" y="508" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">Inspection result?</text>
+<path d="M 830 500 L 1025 500 L 1025 620" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="968" y="476" fill="#52dfcc" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Clean / pass</text>
+<path d="M 600 565 L 600 650" fill="none" stroke="#ffcf7b" stroke-width="3" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="655" y="612" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Dirty</text>
+<rect x="370" y="650" width="460" height="100" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="370" y="665" width="5" height="70" rx="2" fill="#ffcf7b"/>
+<text x="600.0" y="684" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Clean only if needed</text>
+<text x="600.0" y="715" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Approved connector-specific process</text>
+<path d="M 600 750 L 600 835" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M 600 835 L 830 900 L 600 965 L 370 900 Z" fill="#152338" stroke="#ffcf7b" stroke-width="2"/>
+<text x="600" y="908" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">Re-inspection passes?</text>
+<path d="M 830 900 L 1025 900 L 1025 810" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="914" y="875" fill="#52dfcc" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Yes</text>
+<rect x="900" y="620" width="250" height="190" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="900" y="635" width="5" height="160" rx="2" fill="#52dfcc"/>
+<text x="1025.0" y="654" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Connect</text>
+<text x="1025.0" y="685" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Restore state</text>
+<text x="1025.0" y="714" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Verify link, DOM</text>
+<text x="1025.0" y="743" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">and error deltas</text>
+<path d="M 370 500 L 180 500 L 180 980" fill="none" stroke="#ffcf7b" stroke-width="3" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="245" y="600" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Damage</text>
+<path d="M 370 900 L 180 900" fill="none" stroke="#ffcf7b" stroke-width="3" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="292" y="878" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">No / uncertain</text>
+<rect x="50" y="980" width="300" height="130" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="50" y="995" width="5" height="100" rx="2" fill="#ffcf7b"/>
+<text x="200.0" y="1014" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Hold and escalate</text>
+<text x="200.0" y="1045" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Protect the end-face</text>
+<text x="200.0" y="1074" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Limit repeat cleaning</text>
+<text x="420" y="1070" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="23" font-weight="700" text-anchor="start">Never look into a fiber or port.</text>
+<text x="420" y="1108" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start">A video probe still requires its supported safety setup.</text>
+</svg>

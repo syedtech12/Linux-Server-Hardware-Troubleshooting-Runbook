@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+<title id="title">Paths through a Clos fabric</title><desc id="desc">Two spines are connected to both leaves. Host A attaches only to Leaf 1 and Host B only to Leaf 2. Host C illustrates optional dual attachment needing a supported multihoming design.</desc>
+<defs>
+<marker id="teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#52dfcc"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#ffcf7b"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#8fb8ff"/></marker>
+<marker id="muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#b9c9dd"/></marker>
+</defs>
+<rect width="1200" height="850" rx="24" fill="#0b1220"/>
+<rect x="44" y="44" width="6" height="72" rx="3" fill="#52dfcc"/>
+<text x="70" y="68" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="34" font-weight="700" text-anchor="start">Paths through a Clos fabric</text>
+<text x="70" y="106" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start">Both leaves connect to each spine. A host can still lose its only link.</text>
+<path d="M 330 260 L 330 420" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 870 260 L 870 420" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 330 260 L 870 420" fill="none" stroke="#8fb8ff" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 870 260 L 330 420" fill="none" stroke="#8fb8ff" stroke-width="3" stroke-linejoin="round"/>
+<rect x="200" y="170" width="260" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="200" y="185" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="330.0" y="204" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Spine 1</text>
+<text x="330.0" y="235" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Fabric switch</text>
+<rect x="740" y="170" width="260" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="740" y="185" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="870.0" y="204" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Spine 2</text>
+<text x="870.0" y="235" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Fabric switch</text>
+<rect x="200" y="420" width="260" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="200" y="435" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="330.0" y="454" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Leaf 1 / ToR</text>
+<text x="330.0" y="485" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Host-facing switch</text>
+<rect x="740" y="420" width="260" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="740" y="435" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="870.0" y="454" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Leaf 2 / ToR</text>
+<text x="870.0" y="485" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Host-facing switch</text>
+<path d="M 260 510 L 190 660" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 940 510 L 1010 660" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round"/>
+<path d="M 390 510 L 490 600 L 550 660" fill="none" stroke="#ffcf7b" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<path d="M 810 510 L 710 600 L 650 660" fill="none" stroke="#ffcf7b" stroke-width="3" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<rect x="70" y="660" width="240" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="70" y="675" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="190.0" y="694" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Host A</text>
+<text x="190.0" y="725" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Single attachment</text>
+<rect x="480" y="660" width="240" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="480" y="675" width="5" height="60" rx="2" fill="#ffcf7b"/>
+<text x="600.0" y="694" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Host C</text>
+<text x="600.0" y="725" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Optional dual links</text>
+<rect x="890" y="660" width="240" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="890" y="675" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="1010.0" y="694" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Host B</text>
+<text x="1010.0" y="725" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Single attachment</text>
+<text x="600" y="142" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Each line represents a separate link.</text>
+<text x="600" y="800" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="22" font-weight="400" text-anchor="middle">Dual links require a supported host/switch design and verified failover.</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1380" viewBox="0 0 1200 1380" role="img" aria-labelledby="title desc">
+<title id="title">Six steps for planned maintenance</title><desc id="desc">Asset safety, fault isolation and evidence precede approval. An approved intervention must pass recovery checks. Failed recovery requires approved safe rollback or escalation before closure.</desc>
+<defs>
+<marker id="teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#52dfcc"/></marker>
+<marker id="amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#ffcf7b"/></marker>
+<marker id="blue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#8fb8ff"/></marker>
+<marker id="muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#b9c9dd"/></marker>
+</defs>
+<rect width="1200" height="1380" rx="24" fill="#0b1220"/>
+<rect x="44" y="44" width="6" height="72" rx="3" fill="#52dfcc"/>
+<text x="70" y="68" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="34" font-weight="700" text-anchor="start">Six steps for planned maintenance</text>
+<text x="70" y="106" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start">One approved intervention. Preserve the baseline. Verify the service.</text>
+<rect x="60" y="160" width="620" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="60" y="175" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="370.0" y="194" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">1  Verify asset and safety</text>
+<text x="370.0" y="225" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Identity, boundaries, dependencies</text>
+<rect x="60" y="290" width="620" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="60" y="305" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="370.0" y="324" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">2  Isolate the fault</text>
+<text x="370.0" y="355" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Hypothesis and one planned variable</text>
+<rect x="60" y="420" width="620" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="60" y="435" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="370.0" y="454" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">3  Preserve evidence</text>
+<text x="370.0" y="485" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Logs, inventory, counters, UTC time</text>
+<path d="M 370 250 L 370 290" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M 370 380 L 370 420" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M 370 510 L 370 560" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M 370 560 L 650 630 L 370 700 L 90 630 Z" fill="#152338" stroke="#ffcf7b" stroke-width="2"/>
+<text x="370" y="628" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">Approved and safe?</text>
+<text x="370" y="657" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Window, capacity, readiness</text>
+<rect x="830" y="550" width="300" height="190" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="830" y="565" width="5" height="160" rx="2" fill="#ffcf7b"/>
+<text x="980.0" y="584" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Stop and escalate</text>
+<text x="980.0" y="615" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Keep a known state</text>
+<text x="980.0" y="644" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Preserve new evidence</text>
+<text x="980.0" y="673" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Record the owner</text>
+<path d="M 650 630 L 830 630" fill="none" stroke="#ffcf7b" stroke-width="3" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="740" y="610" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">No</text>
+<path d="M 370 700 L 370 770" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="405" y="741" fill="#52dfcc" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Yes</text>
+<rect x="60" y="770" width="620" height="90" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="60" y="785" width="5" height="60" rx="2" fill="#52dfcc"/>
+<text x="370.0" y="804" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">4  Perform approved change</text>
+<text x="370.0" y="835" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Follow the platform procedure</text>
+<path d="M 370 860 L 370 950" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<path d="M 370 950 L 650 1020 L 370 1090 L 90 1020 Z" fill="#152338" stroke="#ffcf7b" stroke-width="2"/>
+<text x="370" y="1018" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">5  Did checks pass?</text>
+<text x="370" y="1047" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Hardware and service checks</text>
+<path d="M 370 1090 L 370 1190" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="407" y="1146" fill="#52dfcc" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Yes</text>
+<rect x="60" y="1190" width="620" height="100" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="60" y="1205" width="5" height="70" rx="2" fill="#52dfcc"/>
+<text x="370.0" y="1224" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">6  Document and close</text>
+<text x="370.0" y="1255" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Evidence, inventory, owner acceptance</text>
+<path d="M 970 930 L 1140 1020 L 970 1110 L 800 1020 Z" fill="#152338" stroke="#ffcf7b" stroke-width="2"/>
+<text x="970" y="1018" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">Safe rollback</text>
+<text x="970" y="1047" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">approved?</text>
+<path d="M 650 1020 L 800 1020" fill="none" stroke="#ffcf7b" stroke-width="3" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="690" y="998" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">No</text>
+<path d="M 970 930 L 970 740" fill="none" stroke="#ffcf7b" stroke-width="3" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="1008" y="845" fill="#ffcf7b" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">No</text>
+<path d="M 970 1110 L 970 1180" fill="none" stroke="#52dfcc" stroke-width="3" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="1010" y="1150" fill="#52dfcc" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Yes</text>
+<rect x="810" y="1180" width="320" height="110" rx="16" fill="#152338" stroke="#334c65" stroke-width="2"/><rect x="810" y="1195" width="5" height="80" rx="2" fill="#52dfcc"/>
+<text x="970.0" y="1214" fill="#eef4fc" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" font-weight="700" text-anchor="middle">Restore baseline</text>
+<text x="970.0" y="1245" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="middle">Roll back and verify again</text>
+<path d="M 810 1235 L 740 1235 L 740 914 L 370 914 L 370 950" fill="none" stroke="#8fb8ff" stroke-width="3" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="678" y="894" fill="#8fb8ff" font-family="DejaVu Sans,Arial,sans-serif" font-size="20" font-weight="400" text-anchor="middle">Re-check</text>
+<text x="70" y="1340" fill="#b9c9dd" font-family="DejaVu Sans,Arial,sans-serif" font-size="21" font-weight="400" text-anchor="start">Failure stays open until safe recovery or an explicit escalation handoff.</text>
+</svg>
