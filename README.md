@@ -2,7 +2,7 @@
 
 A technician's guide to Linux boot failures, server hardware and host connectivity. Pick a symptom, collect the first piece of evidence, then use the linked guide to decide when to continue or escalate.
 
-[Worked example — a degraded RAID 5 array](docs/raid-recovery.md) · [Blank incident ticket](templates/incident-fru-ticket.md) · [Validation notes](docs/validation.md)
+[Ubuntu RAID 5 lab and terminal capture](docs/raid-recovery.md) · [Blank incident ticket](templates/incident-fru-ticket.md) · [Validation notes](docs/validation.md)
 
 ![Illustration of a server chassis and two switches](assets/images/hero.png)
 
@@ -40,6 +40,6 @@ A technician's guide to Linux boot failures, server hardware and host connectivi
 
 ## How to use these examples
 
-This is an educational project maintained by [syedtech12](https://github.com/syedtech12). The cases use simulated observations. Keep real serial numbers, credentials, logs and completed tickets in approved private storage.
+This is an educational project maintained by [syedtech12](https://github.com/syedtech12). The RAID 5 lab includes output from an automated Ubuntu test. Sample tickets are fictional. Keep production logs, serial numbers, credentials and completed tickets in approved private storage.
 
 [Sources and access limits](docs/sources.md) identify the technical references. [Validation notes](docs/validation.md) distinguish documentation and software checks from procedures that still require real hardware.

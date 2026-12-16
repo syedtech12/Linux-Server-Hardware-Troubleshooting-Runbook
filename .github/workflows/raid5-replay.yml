@@ -2,11 +2,6 @@ name: Ubuntu RAID 5 replay
 
 on:
   workflow_dispatch:
-  push:
-    branches: [lab/raid5-replay]
-    paths:
-      - 'labs/raid5/run.sh'
-      - '.github/workflows/raid5-replay.yml'
 
 permissions:
   contents: read

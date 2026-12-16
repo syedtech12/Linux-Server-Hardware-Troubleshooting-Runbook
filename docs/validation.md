@@ -1,8 +1,26 @@
 # Corrections and validation
 
-[Runbook](../README.md) · [Source notes](sources.md) · [RAID training case](raid-recovery.md)
+[Runbook](../README.md) · [Source notes](sources.md) · [RAID 5 lab](raid-recovery.md)
 
-## December 15, 2026 revision
+## December 16, 2026 UTC · Ubuntu RAID 5 lab
+
+[Terminal capture](raid-recovery.md#lab-evidence) · [Successful run](https://github.com/syedtech12/Linux-Server-Hardware-Troubleshooting-Runbook/actions/runs/49707816109) · [Tested script](https://github.com/syedtech12/Linux-Server-Hardware-Troubleshooting-Runbook/blob/1100b99133a522a39afe8268a616f0a52aecb426/labs/raid5/run.sh)
+
+The automated test ran on Ubuntu 24.04.5 LTS with mdadm 4.3. It used four temporary loop devices, simulated a single member fault and added the same device back. The captured output comes from this run. The earlier VirtualBox exercise and the sample handoff are separate.
+
+| Check | Result |
+| --- | --- |
+| Device identity | Four 256 MiB loop devices backed the same 765 MiB array. All three `mdadm --detail` snapshots reported the same array UUID. |
+| Loss and recovery | The kernel logged a fault on `loop1`. The active count fell to three, recovery reached 3.3% in the sample, then the array returned to four active members with no failures and no recovery in progress. |
+| File integrity | A 32 MiB file matched its external SHA-256 baseline before the fault, during degradation and after recovery. Direct reads returned the same digest at each check. |
+| Cleanup | The script stopped the array and detached all four temporary devices. |
+| Documentation | The rendered capture matched the job output after removing runner timestamps and the surrounding markers. All 122 local links and image references resolved across 17 Markdown files. The 35 tables had consistent column counts. The lab script and all 14 Bash examples passed `bash -n`. |
+
+The test exercises software RAID and one file. Physical drive replacement, controller behavior, production service health and the integrity of other files remain outside its scope. The [workflow](../.github/workflows/raid5-replay.yml) can repeat the test on a new VM.
+
+---
+
+## December 15, 2026 · Runbook revision before the automated test
 
 The six guides combine the original project material with the later [single-page revision](https://github.com/syedtech12/Linux-Server-Hardware-Troubleshooting-Runbook/blob/57314441bfa46a5dd1b1b830dab5226f58c8db29/README.md). The symptom index now links directly to each relevant procedure. The examples and templates use fictional or blank records.
 
@@ -27,7 +45,7 @@ The six guides combine the original project material with the later [single-page
 
 ### Limits of the checks
 
-These checks cover document structure and selected software behavior. The RAID case uses simulated readings. There was no live controller session, hardware swap, array recovery, filesystem repair, fiber inspection or media sanitization in this revision. The linked external sources were reviewed selectively. The history below describes earlier versions.
+The [December 15 snapshot](https://github.com/syedtech12/Linux-Server-Hardware-Troubleshooting-Runbook/tree/8b85862f2201f928d3b05d258b0d9ce56213443f) used illustrative readings for its RAID walkthrough. Its checks covered document structure and selected software behavior. Live controller sessions, hardware swaps, filesystem repair, fiber inspection and media sanitization remain untested. The earlier checks below apply to their respective snapshots.
 
 ---
 
