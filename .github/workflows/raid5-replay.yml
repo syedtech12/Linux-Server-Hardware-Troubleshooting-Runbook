@@ -17,29 +17,10 @@ jobs:
     timeout-minutes: 9
     steps:
       - name: Check out the lab without persisting credentials
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-      - name: Check the Ubuntu environment
-        run: |
-          set -eu
-          uname -sr
-          for cmd in losetup sha256sum findmnt mdadm mkfs.ext4; do
-            command -v "$cmd" || echo "$cmd needs installation"
-          done
-          for driver in loop raid456; do
-            modinfo -F filename "$driver" || true
-          done
-      - name: Run the isolated lab when the script is present
-        if: ${{ hashFiles('labs/raid5/run.sh') != '' }}
-        run: |
-          set -eu
-          if ! command -v mdadm || ! command -v mkfs.ext4; then
-            sudo apt-get update -qq
-            sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends mdadm e2fsprogs
-          fi
-          if ! modinfo raid456 >/dev/null 2>&1 && ! grep -qw raid5 /proc/mdstat; then
-            sudo apt-get update -qq
-            sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends "linux-modules-extra-$(uname -r)"
-          fi
-          sudo /bin/bash labs/raid5/run.sh --disposable-vm
+      - name: Check script syntax
+        run: bash -n labs/raid5/run.sh
+      - name: Capture the four RAID states and verify file integrity
+        run: sudo /bin/bash labs/raid5/run.sh --disposable-vm
